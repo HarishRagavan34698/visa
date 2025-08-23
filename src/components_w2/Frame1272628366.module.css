@@ -4,10 +4,10 @@
   gap: 12px;
   background: #ffffff;
   border-radius: 8px;
-  padding: 8px 12px;
-  /* use a dashed border to match the upload placeholder style */
-  border: 1px dashed #e6e9ee;
-  width: 400px;
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  width: auto;
+  min-width: 280px;
 }
 .fileType img { width: 48px; height: 48px; }
 .content { flex: 1; }
@@ -16,3 +16,106 @@
 .dot { width: 4px; height: 4px; background: #98a2b3; border-radius: 50%; }
 .size { color: #6b7280; }
 .download img { width: 28px; height: 28px; }
+
+/* Attachment Section Styles */
+.attachmentSection {
+  margin-top: 24px;
+}
+
+.attachmentTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 16px;
+  font-family: 'Samsung InterFace', sans-serif;
+}
+
+.attachmentContainer {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.uploadContainer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  min-width: 300px;
+}
+
+.uploadArea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.uploadIcon {
+  width: 48px;
+  height: 48px;
+}
+
+.uploadText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chooseFileText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #101828;
+}
+
+.formatText {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.hiddenFileInput {
+  display: none;
+}
+
+.attachButton {
+  background-color: #007bff;
+  color: white;
+  border: 1px solid #007bff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.attachButton:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.existingFileContainer {
+  display: flex;
+  align-items: center;
+  min-width: 280px;
+}
+
+@media (max-width: 768px) {
+  .attachmentContainer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .uploadContainer {
+    min-width: auto;
+  }
+  
+  .existingFileContainer {
+    min-width: auto;
+  }
+}

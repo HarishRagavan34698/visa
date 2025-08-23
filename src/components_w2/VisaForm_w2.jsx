@@ -13,7 +13,7 @@ import VisaEntryOptionsRadio from './VisaEntryOptionsRadio';
 import Frame1321314586 from './Frame1321314586';
 import NewVisaDetailsSection from './NewVisaDetailsSection';
 import Frame1321314628 from './Frame1321314628';
-import Frame1321314629 from './Frame1321314629';
+
 import AttachmentCard from './Frame1272628366_w2';
 
 const Field = ({ label, required, children, className = '' }) => (
@@ -24,6 +24,7 @@ const Field = ({ label, required, children, className = '' }) => (
 );
 
 const VisaForm = () => {
+
   return (
     <div className="visa-form">
       <h3 className="section-heading">Initiation Type</h3>
@@ -72,26 +73,14 @@ const VisaForm = () => {
       {/* Removed remaining input sections (State/Emails/Mobile, Travel, Visa Information, New Visa Details)
           per request — keep Attachment and upload card below. */}
 
-      <h3 className="section-heading">Attachment</h3>
-      <div style={{ marginTop: 8 }}>
-        {/* Use the local attachment/card component which imports assets relatively
-            so it continues to work when sharing only this folder. */}
-        <AttachmentCard
-          fileName="Flight Ticket.pdf"
-          datetime="11 Sep, 2023 | 12:24pm"
-          size="13MB"
-          onDownload={() => { /* noop or implement download */ }}
-        />
-      </div>
+      {/* Attachment Section */}
+      <AttachmentCard />
+      
 <br />
   {/* Removed New Visa Details and other inputs per request */}
 
     <NewVisaDetailsSection />
-  <div style={{ height: 12 }} />
-  <Frame1321314628 />
-    <div style={{ height: 12 }} />
-    <Frame1321314629 />
-
+  
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "../styles/Avatars.css";
 import Header_w2 from './Header_w2';
 import EmployeeProfile_w2 from './EmployeeProfile_w2';
@@ -6,7 +6,9 @@ import RequiredInfo_w2 from './RequiredInfo_w2';
 import TrainingVideos_w2 from './TrainingVideos_w2';
 
 const Avatars = () => {
-	// Event handlers for all clickable components (kept local to this copy)
+	const [comment, setComment] = useState("");
+
+	// Event handlers for all clickable components
 	const handleBackClick = () => {
 		console.log("Back button clicked (w2)");
 	};
@@ -47,6 +49,17 @@ const Avatars = () => {
 		console.log("Manager clicked (w2)");
 	};
 
+	const handleSubmit = () => {
+		console.log("Comment submitted:", comment);
+		// Add your submit logic here
+	};
+
+	const handleCommentChange = (e) => {
+		if (e.target.value.length <= 500) {
+			setComment(e.target.value);
+		}
+	};
+
 	const employeeData = {
 		initials: "MK",
 		name: "Manoj Kandan M",
@@ -81,6 +94,9 @@ const Avatars = () => {
 			<RequiredInfo_w2 onClick={handleRequiredInfoClick} />
 
 			<TrainingVideos_w2 />
+
+			{/* Comment Section */}
+		
 		</div>
 	);
 };

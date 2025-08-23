@@ -4,52 +4,46 @@ import styles from './NewVisaDetailsSection.module.css';
 const NewVisaDetailsSection = () => {
   const [date, setDate] = useState('2025-05-24');
   const [visaObtained, setVisaObtained] = useState('yes');
+  const [comment, setComment] = useState('');
+
+  const handleCommentChange = (e) => {
+    if (e.target.value.length <= 500) {
+      setComment(e.target.value);
+    }
+  };
+
+  const handleSubmit = () => {
+    console.log('Visa details submitted:', {
+      date,
+      visaObtained,
+      comment
+    });
+    // Add your submit logic here
+  };
 
   return (
     <div>
-  <h3 className={styles.sectionTitle}>New Visa Details</h3>
-      <div className={styles.container}>
-      <div className={styles.left}>
-  <label className={styles.label}>Document Submitted On <span className="required-asterisk">*</span></label>
-        <div className="_inputFrame_j8q6v_41">
-          <div className="_leftContent_j8q6v_69">
-            <input
-              id="document-submitted-on"
-              className="_dateInput_j8q6v_101"
-              type="date"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
-          </div>
-        </div>
-      </div>
+  
 
-      <div className={styles.right}>
-        <div className={styles.title}>Visa Obtained</div>
-        <div className={styles.radios} role="radiogroup" aria-label="visa-obtained">
-          <label className={styles.radio}>
-            <input
-              type="radio"
-              name="visaObtained"
-              value="yes"
-              checked={visaObtained === 'yes'}
-              onChange={() => setVisaObtained('yes')}
-            />
-            <span className={styles.radioText}>Yes</span>
-          </label>
-
-          <label className={styles.radio}>
-            <input
-              type="radio"
-              name="visaObtained"
-              value="no"
-              checked={visaObtained === 'no'}
-              onChange={() => setVisaObtained('no')}
-            />
-            <span className={styles.radioTextMuted}>No</span>
-          </label>
+      {/* Comment Section */}
+      <div className={styles.commentSection}>
+        <h3 className={styles.commentHeader}>Comment Max 500 Chars!</h3>
+        
+        <div className={styles.commentForm}>
+          <textarea
+            className={styles.commentInput}
+            placeholder="XXX XX XXX XXX"
+            value={comment}
+            onChange={handleCommentChange}
+            maxLength={500}
+          />
+          
+          <button className={styles.submitButton} onClick={handleSubmit}>
+            Submit
+          </button>
         </div>
-      </div>
+
+        
       </div>
     </div>
   );
