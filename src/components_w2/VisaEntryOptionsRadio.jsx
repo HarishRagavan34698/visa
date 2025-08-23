@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from './VisaEntryOptionsRadio.module.css';
-
+import PlusIcon from '../assets/plus-icon.svg'
 
 export default function VisaEntryOptionsRadio() {
   const [entry, setEntry] = useState('single');
